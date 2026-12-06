@@ -32,7 +32,7 @@ if(reduce){$$('video').forEach(v=>{v.pause();v.removeAttribute('autoplay')})}els
 (function(){
   const re=/data:([a-z]+[/][a-z0-9.+-]+);base64,([A-Za-z0-9+/=]+)/g;
   function toBlobUrl(mime,b64){const bin=atob(b64);const len=bin.length;const bytes=new Uint8Array(len);for(let i=0;i<len;i++)bytes[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([bytes],{type:mime}))}
-  fetch('/assets/media-source.html',{cache:'force-cache'}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(text=>{
+  fetch('media-source.html',{cache:'force-cache'}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(text=>{
     const media=[];let m;while((m=re.exec(text))!==null)media.push({mime:m[1],b64:m[2]});
     const uri=i=>media[i]?'data:'+media[i].mime+';base64,'+media[i].b64:'';
     document.querySelectorAll('[data-bg]').forEach(el=>{const u=uri(+el.dataset.bg);if(u)el.style.backgroundImage="url('"+u+"')"});
